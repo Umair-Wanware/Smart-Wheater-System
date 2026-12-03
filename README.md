@@ -1,6 +1,6 @@
 # 🌦️ Smart Weather Monitoring System
 
-A professional embedded weather monitoring system built using **STM32F103R6**, **C++**, **PlatformIO**, and the **STM32 HAL** framework. The project follows a modular object-oriented architecture and demonstrates embedded software engineering practices including hardware abstraction, sensor drivers, task management, and real-time monitoring.
+A professional embedded weather monitoring system built using **STM32F103RB**, **C++**, **PlatformIO**, and the **STM32 HAL** framework. The project follows a modular object-oriented architecture and demonstrates embedded software engineering practices including hardware abstraction, sensor drivers, task management, and real-time monitoring.
 
 ---
 
@@ -25,7 +25,7 @@ A professional embedded weather monitoring system built using **STM32F103R6**, *
 
 | Component | Description |
 |-----------|-------------|
-| MCU | STM32F103R6 |
+| MCU | STM32F103RB |
 | Sensor | BME280 |
 | Display | SSD1306 OLED (128x64) |
 | Interface | I2C |
@@ -79,7 +79,7 @@ WeatherSystem
 
 ```
                 +------------------+
-                |    STM32F103R4   |
+                |    STM32F103RB   |
                 +---------+--------+
                           |
               +-----------+-----------+

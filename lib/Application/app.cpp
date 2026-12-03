@@ -13,16 +13,50 @@
 #include "stdint.h"
 #include <stdio.h>
 
+#include "FreeRTOS.h"
+#include "task.h"
+#include "queue.h"
+
 volatile uint32_t idleCounter = 0;
 extern "C" {
-    #include "FreeRTOS.h"
-    #include "task.h"
-    #include "queue.h"
-
     void vApplicationIdleHook(void){
         idleCounter++;
         __WFI();
     }
+    void vApplicationMallocFailedHook(void){
+        taskDISABLE_INTERRUPTS();
+        while(1);
+    }
+    void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName){
+        (void)xTask;
+        (void)pcTaskName;
+        taskDISABLE_INTERRUPTS();
+        while(1);
+    }
+    static StaticTask_t xIdleTaskTCB;
+    static StackType_t uxIdleTaskStack[ configMINIMAL_STACK_SIZE ];
+
+    void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer,
+                                    StackType_t **ppxIdleTaskStackBuffer,
+                                    configSTACK_DEPTH_TYPE *pulIdleTaskStackSize )
+                                    {
+                                        *ppxIdleTaskTCBBuffer = &xIdleTaskTCB;
+                                        *ppxIdleTaskStackBuffer = uxIdleTaskStack;
+                                        *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
+                                    }
+
+    #if ( configUSE_TIMERS == 1 )
+    static StaticTask_t xTimerTaskTCB;
+    static StackType_t uxTimerTaskStack[ configTIMER_TASK_STACK_DEPTH ];
+
+    void vApplicationGetTimerTaskMemory( StaticTask_t **ppxTimerTaskTCBBuffer,
+                                     StackType_t **ppxTimerTaskStackBuffer,
+                                     configSTACK_DEPTH_TYPE *pulTimerTaskStackSize ){
+                                        *ppxTimerTaskTCBBuffer = &xTimerTaskTCB;
+                                        *ppxTimerTaskStackBuffer = uxTimerTaskStack;
+                                        *pulTimerTaskStackSize = configTIMER_TASK_STACK_DEPTH;
+                                     }
+                                     #endif
 }
 
 struct WeatherData{
